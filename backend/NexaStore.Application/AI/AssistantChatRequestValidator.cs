@@ -2,7 +2,7 @@
 
 namespace NexaStore.Application.AI;
 
-public sealed class AssistantChatRequestValidator: AbstractValidator<AssitanceChatRequest>
+public sealed class AssistantChatRequestValidator: AbstractValidator<AssistantChatRequest>
 {
     private static readonly string[] AllowedRoles = ["user", "assistant"];
 

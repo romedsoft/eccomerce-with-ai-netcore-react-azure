@@ -1,7 +1,7 @@
 ﻿namespace NexaStore.Application.AI;
 
-public sealed record AssistanceMessageDto(string Role, string Content);
-public sealed record AssitanceChatRequest(IReadOnlyList<AssistanceMessageDto> Messages);
+public sealed record AssistantMessageDto(string Role, string Content);
+public sealed record AssistantChatRequest(IReadOnlyList<AssistantMessageDto> Messages);
 public sealed record AssistantStatusDto(
     bool Enabled,
     string Provider,
@@ -10,6 +10,6 @@ public sealed record AssistantStatusDto(
 
 public interface INexaAssistantService
 {
-    IAsyncEnumerable<string> StreamResponse(IReadOnlyList<AssistanceMessageDto> messages,
+    IAsyncEnumerable<string> StreamResponseAsync(IReadOnlyList<AssistantMessageDto> messages,
         CancellationToken cancellationToken = default);
 }
