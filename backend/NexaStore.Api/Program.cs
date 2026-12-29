@@ -1,11 +1,12 @@
-using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi;
 using NexaStore.Api.Configuration;
 using NexaStore.Api.Infrastructure;
 using NexaStore.Application;
 using NexaStore.Application.Configuration;
 using NexaStore.Infrastructure;
+using NexaStore.Infrastructure.AI;
 using NexaStore.Infrastructure.Persistence;
 using NexaStore.Infrastructure.Persistence.Seeding;
 using Serilog;
@@ -26,6 +27,8 @@ if (string.IsNullOrWhiteSpace(connectionString))
 var commerceOptions = builder.Configuration.GetSection(CommerceOptions.SectionName).Get<CommerceOptions>() ?? new();
 builder.Services.AddApplication(commerceOptions);
 builder.Services.AddInfrastructure(connectionString);
+var aiOptions = builder.Configuration.GetSection(AiOptions.SectionName).Get<AiOptions>() ?? new AiOptions();
+builder.Services.AddLocalAi(aiOptions);
 builder.Services.Configure<FrontendOptions>(builder.Configuration.GetSection(FrontendOptions.SectionName));
 var frontendOptions = builder.Configuration.GetSection(FrontendOptions.SectionName).Get<FrontendOptions>() ?? new();
 builder.Services.AddCors(options => options.AddPolicy("Frontend", policy =>
